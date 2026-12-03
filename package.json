@@ -1,0 +1,17 @@
+{
+  "name": "my-rich-text-editor",
+  "version": "1.0.0",
+  "description": "A modular, dependency-free rich text editor built with HTML, CSS and vanilla ES6+.",
+  "main": "dist/rich-editor.min.js",
+  "type": "module",
+  "scripts": {
+    "build:js": "esbuild src/index.js --bundle --minify --format=iife --global-name=MyRichTextEditor --outfile=dist/rich-editor.min.js",
+    "build:css": "node build-css.mjs",
+    "build": "npm run build:js && npm run build:css",
+    "dev": "esbuild src/index.js --bundle --format=iife --global-name=MyRichTextEditor --outfile=dist/rich-editor.js --watch",
+    "serve": "npx serve ."
+  },
+  "keywords": ["rich-text-editor", "wysiwyg", "vanilla-js"],
+  "author": "",
+  "license": "MIT"
+}

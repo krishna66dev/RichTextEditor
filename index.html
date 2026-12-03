@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Rich Text Editor — Demo</title>
+  <link rel="stylesheet" href="styles/editor.css" />
+  <link rel="stylesheet" href="styles/toolbar.css" />
+  <link rel="stylesheet" href="styles/table.css" />
+  <link rel="stylesheet" href="styles/themes.css" />
+  <style>
+    body { max-width: 960px; margin: 40px auto; padding: 0 16px;
+           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .sub { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    .toolbar-row { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+    .toolbar-row button { padding: 7px 12px; border-radius: 7px; border: 1px solid #d6dbe1;
+                          background: #fff; cursor: pointer; font-size: 13px; }
+    .toolbar-row button:hover { background: #f1f5f9; }
+    pre#output { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px;
+                 overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>My Rich Text Editor</h1>
+  <p class="sub">Vanilla JS · modular · tables with real column resizing</p>
+
+  <div id="Terms"></div>
+
+  <div class="toolbar-row">
+    <button id="btn-html">getHTML()</button>
+    <button id="btn-text">getText()</button>
+    <button id="btn-counts">Counts</button>
+    <button id="btn-clear">clear()</button>
+    <button id="btn-disable">enable / disable</button>
+    <button id="btn-destroy">destroy()</button>
+  </div>
+
+  <chal>
+    <chal>
+      <bsdk></bsdk>
+    </chal>
+  </chal>
+
+  <pre id="output">// Output appears here</pre>
+
+  <script type="module">
+    import MyRichTextEditor from './src/index.js';
+
+    const editor = new MyRichTextEditor('#Terms', {
+      placeholder: 'Enter terms and conditions…',
+      height: 380,
+      toolbar: 'full',
+      editable: true,
+      tableResize: true,
+      wordCount: true,
+      onChange: ({ source }) => console.log('change:', source),
+      onReady: () => console.log('editor ready'),
+    });
+
+    const output = document.getElementById('output');
+    const log = (label, value) =>
+      (output.textContent = `${label}\n\n${typeof value === 'string' ? value : JSON.stringify(value, null, 2)}`);
+
+    document.getElementById('btn-html').onclick = () => log('getHTML()', editor.getHTML());
+    document.getElementById('btn-text').onclick = () => log('getText()', editor.getText());
+    document.getElementById('btn-counts').onclick = () => log('counts', {
+      words: editor.getWordCount(), characters: editor.getCharacterCount(),
+    });
+    document.getElementById('btn-clear').onclick = () => { editor.clear(); log('clear()', 'done'); };
+    document.getElementById('btn-disable').onclick = () => {
+      editor.isEnabled() ? editor.disable() : editor.enable();
+      log('enabled', editor.isEnabled());
+    };
+    document.getElementById('btn-destroy').onclick = () => { editor.destroy(); log('destroy()', 'done'); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="dist/rich-editor.min.css">
+</head>
+<body style="max-width:900px;margin:40px auto;font-family:sans-serif">
+  <h2>CDN Bundle Test</h2>
+  <div id="Terms"></div>
+
+  <script src="dist/rich-editor.min.js"></script>
+  <script>
+     const EditorClass = MyRichTextEditor.default;
+        const editor = new EditorClass('#Terms', {
+            placeholder: 'Type something…',
+            toolbar: 'full'
+        });
+  </script>
+</body>
+</html>

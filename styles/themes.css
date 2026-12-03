@@ -1,0 +1,17 @@
+.rte-theme-dark {
+  --rte-border: #334155;
+  --rte-bg: #0f172a;
+  --rte-text: #e2e8f0;
+  --rte-toolbar-bg: #1e293b;
+  --rte-accent: #60a5fa;
+  --rte-accent-soft: #1e3a8a;
+}
+.rte-theme-dark .rte-content { color: #e2e8f0; }
+.rte-theme-dark .rte-btn { color: #cbd5e1; }
+.rte-theme-dark .rte-btn:hover:not(:disabled) { background: #334155; }
+.rte-theme-dark .rte-select { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+.rte-theme-dark .rte-dropdown-panel { background: #1e293b; border-color: #334155; }
+.rte-theme-dark .rte-menu-item { color: #e2e8f0; }
+.rte-theme-dark .rte-menu-item:hover { background: #334155; }
+.rte-theme-dark .rte-content td, .rte-theme-dark .rte-content th { border-color: #334155; }
+.rte-theme-dark .rte-content th { background: #1e293b; }
